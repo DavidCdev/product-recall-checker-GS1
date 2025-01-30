@@ -1,0 +1,11 @@
+<!DOCTYPE html>
+<html>
+<head><title>Recall Found</title></head>
+<body>
+    <h1>Recall Alert</h1>
+    <p>Product <b>{{ gtin }}</b> (Batch <b>{{ batch }}</b>) is recalled!</p>
+    <p>Reason: {{ recall.reason }}</p>
+    {% if recall.expires %}<p>Recall expires: {{ recall.expires }}</p>{% endif %}
+    <a href="/">Back</a>
+</body>
+</html>

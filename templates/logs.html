@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html>
+<head><title>Scan Logs</title></head>
+<body>
+    <h1>Scan Logs</h1>
+    <table border="1">
+        <tr><th>Timestamp</th><th>GTIN</th><th>Batch</th><th>Result</th><th>IP</th></tr>
+        {% for log in logs %}
+        <tr><td>{{ log.timestamp }}</td><td>{{ log.gtin }}</td><td>{{ log.batch }}</td><td>{{ log.result }}</td><td>{{ log.ip }}</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="/admin">Back to Admin</a></p>
+</body>
+</html>

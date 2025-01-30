@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head><title>Recall Admin</title></head>
+<body>
+    <h1>Admin: Upload Recall Data</h1>
+    <form action="/admin/upload" method="post" enctype="multipart/form-data">
+        <label>CSV File: <input type="file" name="file"></label><br>
+        <button type="submit">Upload CSV</button>
+    </form>
+    <h2>Or Add Single Recall</h2>
+    <form action="/admin/upload" method="post">
+        <label>GTIN: <input name="gtin" required></label><br>
+        <label>Batch: <input name="batch" required></label><br>
+        <label>Reason: <input name="reason" required></label><br>
+        <label>Expires (YYYY-MM-DD): <input name="expires"></label><br>
+        <button type="submit">Add Recall</button>
+    </form>
+    <h2>Current Recalls</h2>
+    <table border="1">
+        <tr><th>GTIN</th><th>Batch</th><th>Reason</th><th>Expires</th></tr>
+        {% for r in recalls %}
+        <tr><td>{{ r.gtin }}</td><td>{{ r.batch }}</td><td>{{ r.reason }}</td><td>{{ r.expires or '' }}</td></tr>
+        {% endfor %}
+    </table>
+    <p><a href="/admin/logs">View Scan Logs</a></p>
+    <p><a href="/">Back</a></p>
+</body>
+</html>
