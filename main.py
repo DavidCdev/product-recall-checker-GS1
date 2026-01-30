@@ -119,3 +119,4 @@ def not_found(request: Request, exc):
 def server_error(request: Request, exc):
     return templates.TemplateResponse("error.html", {"request": request, "message": "Internal server error."}, status_code=500)
 
+
